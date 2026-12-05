@@ -534,6 +534,27 @@
       outline-offset: 2px;
     }
 
+    /* Cartão do curso de inglês: ocupa a linha inteira abaixo das obras */
+    .obra-card-curso {
+      grid-column: 1 / -1;
+    }
+
+    .obra-card-curso .obra-desc {
+      max-width: 38rem;
+    }
+
+    .medalhao-curso {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ouro);
+    }
+
+    .obra-card-curso:hover .medalhao-curso,
+    .obra-card-curso:focus-visible .medalhao-curso {
+      color: var(--rubrica);
+    }
+
     /* Responsividade */
     @media (max-width: 960px) {
       .inicio.portal {
@@ -634,6 +655,28 @@
         <p class="obra-desc">Caderno de estudo completo com contexto das cenas em português, resumo em prosa moderna e texto paralelo inglês original e moderno.</p>
         <span class="obra-cta">
           <span>Abrir Hamlet</span>
+          <svg viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M32 10 L23 5.2 L25.4 10 L23 14.8 Z" fill="currentColor"/>
+            <line x1="25" y1="10" x2="7" y2="10"/>
+            <path d="M7 10 L3.5 7.5 L5 10 L3.5 12.5 Z" fill="currentColor" opacity="0.75"/>
+            <circle cx="15.5" cy="10" r="1.4" fill="currentColor"/>
+          </svg>
+        </span>
+      </a>
+      <a class="obra-card obra-card-curso" href="https://claude.ai/artifact/414N3xpNvy1WfJMm8RqPPF" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Curso de Inglês ESP-1.0 (abre no Claude, em nova aba; requer conta Claude)">
+        <span class="medalhao-autor medalhao-curso">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path fill="currentColor" fill-opacity=".14" d="M12 7C9.6 5.2 6.4 5 3 6.2v11.6c3.4-1.2 6.6-.9 9 .9 2.4-1.8 5.6-2.1 9-.9V6.2C17.6 5 14.4 5.2 12 7Z"/>
+            <path d="M12 7v11.7M5.5 9.2c1.5-.3 2.8-.1 4 .4m-4 3c1.5-.3 2.8-.1 4 .4"/>
+            <path d="M19.5 2.5c-2.2.6-3.9 2.4-4.7 4.7l-.6 1.9 1.9-.6c2.3-.8 4-2.6 4.4-4.9M14.6 9.6l2.1-2.1"/>
+          </svg>
+        </span>
+        <span class="obra-autor" lang="en">English Study Programme</span>
+        <h2 class="obra-titulo">Curso de Inglês</h2>
+        <span class="obra-meta">ESP-1.0 · 50 unidades · Tutor com IA · Requer conta Claude</span>
+        <p class="obra-desc">Escrita precisa em inglês, unidade a unidade, com textos literários como modelo e um tutor que aponta só os erros reais. Abre no Claude, em nova aba: entre com a sua conta Claude. O tutor usa o seu próprio plano, e o seu progresso fica salvo na sua conta.</p>
+        <span class="obra-cta">
+          <span>Abrir o curso</span>
           <svg viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M32 10 L23 5.2 L25.4 10 L23 14.8 Z" fill="currentColor"/>
             <line x1="25" y1="10" x2="7" y2="10"/>
