@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-visual="classico" data-theme="pergaminho">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Lírica Camoniana · Luís Vaz de Camões · Recte Legere</title>
+  <meta name="description" content="Obra lírica completa de Luís Vaz de Camões (Rimas, edição de 1843): sonetos, redondilhas, éclogas, canções, odes, sextinas, elegias, epístolas e oitavas.">
+  <link rel="icon" type="image/png" href="../../imagens/brasao-recte-legere.png">
+  <script>
+    (function () {
+      try {
+        const tema = localStorage.getItem("lusiadas-tema") || "pergaminho";
+        document.documentElement.dataset.visual = "classico";
+        document.documentElement.dataset.theme = tema;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lirica.css">
+</head>
+<body class="pagina-lirica">
+  <nav class="topo-voltar" aria-label="Retorno às páginas principais">
+    <a class="btn-voltar-portal" href="../index.html">
+      <span aria-hidden="true">←</span>
+      <span>Camões</span>
+    </a>
+    <a class="btn-voltar-portal btn-voltar-sec" href="../../index.html">
+      <span>Recte Legere</span>
+    </a>
+  </nav>
+
+  <div class="barra-visual">
+    <button type="button" class="btn-visual" id="btn-tema-visual" aria-label="Mudar para Gabinete Noturno" aria-pressed="false" title="Gabinete Noturno"></button>
+  </div>
+
+  <header class="cabecalho-lirica">
+    <p class="sobretitulo">Luís Vaz de Camões · Rimas</p>
+    <h1 class="titulo-canto">Lírica Camoniana</h1>
+
+    <div class="ornamento ornamento-camoes-menor">
+      <a class="medalhao-camoes medalhao-camoes-menor" href="https://lusiadas.rectelegere.com/camoes.html" title="Biografia de Luís Vaz de Camões" aria-label="Biografia de Luís Vaz de Camões">
+        <img src="../../imagens/camoes-medalhao.jpg" alt="Efígie de Luís Vaz de Camões" width="56" height="56">
+      </a>
+    </div>
+
+    <p class="subtitulo-edicao">Texto integral da edição histórica de 1843 (Barreto Feio &amp; José Gomes Monteiro) · 474 composições em nove gêneros poéticos</p>
+
+    <nav class="generos-nav" id="generos-nav" aria-label="Gêneros da lírica camoniana"></nav>
+  </header>
+
+  <main class="leitor-lirica" id="conteudo-principal">
+    <aside class="indice-painel" aria-label="Índice e busca de composições">
+      <div class="busca-grupo">
+        <label class="busca-label" for="busca-poema">Buscar por título, primeiro verso ou número</label>
+        <input class="busca-campo" id="busca-poema" type="search" placeholder="Ex.: Alma minha, Sôbolos rios, XII…" autocomplete="off">
+      </div>
+      <div class="busca-escopo">
+        <input type="checkbox" id="busca-global">
+        <label for="busca-global">Buscar em toda a lírica (474 poemas)</label>
+      </div>
+      <p class="status-indice" id="status-indice" role="status" aria-live="polite"></p>
+      <ul class="lista-poemas" id="lista-poemas" role="list"></ul>
+    </aside>
+
+    <section class="poema-palco">
+      <article class="poema-caixa" id="poema-caixa" tabindex="-1">
+        <span class="numero" id="poema-selo"></span>
+        <header class="poema-cabecalho">
+          <p class="poema-genero" id="poema-genero"></p>
+          <h2 class="poema-titulo" id="poema-titulo">Carregando…</h2>
+        </header>
+        <div class="poema-corpo" id="poema-corpo"></div>
+      </article>
+
+      <nav class="navegacao-poemas" aria-label="Navegação entre composições">
+        <button type="button" class="botao" id="btn-anterior">
+          <svg class="seta-nautica seta-esq" viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10 L13 5.2 L10.6 10 L13 14.8 Z" fill="currentColor"/>
+            <line x1="11" y1="10" x2="29" y2="10"/>
+            <path d="M29 10 L32.5 7.5 L31 10 L32.5 12.5 Z" fill="currentColor" opacity="0.75"/>
+            <circle cx="20.5" cy="10" r="1.4" fill="currentColor"/>
+          </svg>
+          <span>Anterior</span>
+        </button>
+
+        <span class="contador-poema" id="contador-poema"></span>
+
+        <button type="button" class="botao" id="btn-proximo">
+          <span>Próxima</span>
+          <svg class="seta-nautica seta-dir" viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M32 10 L23 5.2 L25.4 10 L23 14.8 Z" fill="currentColor"/>
+            <line x1="25" y1="10" x2="7" y2="10"/>
+            <path d="M7 10 L3.5 7.5 L5 10 L3.5 12.5 Z" fill="currentColor" opacity="0.75"/>
+            <circle cx="15.5" cy="10" r="1.4" fill="currentColor"/>
+          </svg>
+        </button>
+      </nav>
+
+      <p class="nota-editorial">
+        Base editorial: <em>Obras completas de Luis de Camões</em> (Paris, Baudry, 1843, Tomos II e III), preservando a grafia histórica da edição. Alguns poemas acolhidos na coleção oitocentista têm autoria discutida pela crítica moderna.
+      </p>
+    </section>
+  </main>
+
+  <footer class="rodape-lirica">
+    <div class="assinatura-projeto">
+      <span>Um projeto de <strong><a class="assinatura-autor-link" href="https://lusiadas.rectelegere.com/sergio-meneses.html">Sérgio Meneses</a></strong></span>
+      <span class="assinatura-contatos">
+        <a href="mailto:sergiocsmeneses7@gmail.com" aria-label="Enviar e-mail para sergiocsmeneses7@gmail.com" title="E-mail: sergiocsmeneses7@gmail.com">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="5" width="19" height="14" rx="1.5"/>
+            <path d="M3 6l9 6.8L21 6"/>
+            <circle cx="12" cy="12.8" r="1.4" fill="currentColor" opacity="0.75"/>
+          </svg>
+        </a>
+        <a href="https://wa.me/5584999148628" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp: +55 84 99914-8628">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.8a9 9 0 0 0-7.7 13.7L3.1 21l4.7-1.2A9 9 0 1 0 12 2.8z"/>
+            <path d="M9.1 8.6c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.7 0-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7.2-.2.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6z" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="lirica-dados.js"></script>
+  <script src="lirica.js"></script>
+</body>
+</html>
